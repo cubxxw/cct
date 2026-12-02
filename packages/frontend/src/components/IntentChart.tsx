@@ -37,9 +37,10 @@ export function IntentChart({ data }: Props) {
           cx="50%"
           cy="50%"
           outerRadius={95}
-          label={({ intent, percentage }: { intent: string; percentage: number }) =>
-            `${intent} ${percentage}%`
-          }
+          label={({ index }) => {
+            const stat = index === undefined ? undefined : data[index]
+            return stat ? `${stat.intent} ${stat.percentage}%` : ''
+          }}
           labelLine={false}
         >
           {data.map((_, i) => (
@@ -47,7 +48,7 @@ export function IntentChart({ data }: Props) {
           ))}
         </Pie>
         <Tooltip
-          formatter={(value: number) => [`${value} 次`, '对话数']}
+          formatter={(value) => [`${value} 次`, '对话数']}
           contentStyle={{ background: '#1f2937', border: '1px solid #374151', borderRadius: '8px' }}
           labelStyle={{ color: '#e5e7eb' }}
         />
